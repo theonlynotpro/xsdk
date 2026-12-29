@@ -24,10 +24,11 @@ jobs:
 
       - name: Build powerpc-xsdk-elf toolchain (GCC 15.3)
         run: |
+          chmod +x tools/toolchain/build.sh
           PREFIX=$HOME/xsdk-gcc \
           WORK=$HOME/xsdk-gcc-work \
           JOBS=$(nproc) \
-          tools/toolchain/build.sh
+          bash tools/toolchain/build.sh
           rm -rf $HOME/xsdk-gcc-work
 
       - name: Build glslang-xenon
